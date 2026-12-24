@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+.katex-display {
+  overflow-x: auto;
+}

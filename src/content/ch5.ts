@@ -1,0 +1,155 @@
+import type { Chapter } from "@/lib/types";
+
+const r = String.raw;
+
+const months = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const yahapur = [25, 24, 26, 28, 30, 35, 39, 43, 49, 56, 59, 44];
+const wahapur = [19, 17, 23, 30, 38, 35, 42, 39, 53, 60, 52, 42];
+
+export const ch5: Chapter = {
+  id: "5",
+  slug: "data",
+  emoji: "📊",
+  title: "Connecting the Dots…",
+  book: "Ganita Prakash Part 2 · Chapter 5 (gegp205)",
+  cover: "from-emerald-500 via-teal-500 to-sky-500",
+  intro: "Data se kahani padhna: average (mean), beech wala (median), dot plot aur double bar graph. Cricket, onion aur guava ke saath! 🏏🧅",
+  officialPdf: "https://ncert.nic.in/textbook/pdf/gegp205.pdf",
+  concepts: [
+    {
+      id: "c5-question",
+      emoji: "❓",
+      title: "Statistical Question kya hota hai?",
+      ice: "\"Tumhari umar kya hai?\" → ek hi jawab. \"Tumhari class ke bachche kitne ghante phone dekhte hain?\" → sabka alag! Doosra wala statistical hai. 📱",
+      idea: [
+        "Jis sawaal ka jawab dene ke liye **data collect** karna pade aur values **alag-alag** ho sakti hon = statistical question.",
+        "**Statistical statement** = data ke baare mein claim (average, proportion, prediction).",
+        "Statistics = data ko collect → organise → analyse → interpret → present karna.",
+      ],
+      cheat: "Test: **'Kya jawab vary karega?'** Haan → statistical ✅",
+      trap: "'Do you like reading?' (ek insaan se) statistical **nahi** hai. 'Kitne students ko reading pasand hai?' statistical hai.",
+      examples: [
+        { q: "Kaunse statistical hain? (a) India mein tennis ball ka price (b) Is gali ke kutton ki umar (d) Kya tumhe padhna pasand hai?", steps: ["(a) Haan — shop/brand ke hisaab se vary.", "(b) Haan — har kutte ki umar alag.", "(d) Nahi — ek hi insaan ka ek jawab."] },
+      ],
+      check: { q: "Kaunsa statistical question hai?", options: ["Aaj date kya hai?", "Grade 7 ke students ki height kitni hai?", "Capital of India?", "5 × 3 kitna?"], answer: 1, why: "Heights vary karti hain — data chahiye." },
+    },
+    {
+      id: "c5-mean",
+      emoji: "⚖️",
+      title: "Mean (Average) = Fair Share",
+      ice: "5 dost amrood 🍐 laaye: 3, 8, 10, 5, 4. Jhagda na ho, sab barabar baanto! Total 30 ÷ 5 = 6 each. Wahi 6 = **mean**.",
+      idea: [
+        r`$\text{Mean} = \dfrac{\text{Sum of all values}}{\text{Number of values}}$`,
+        "Mean = sabko **barabar** (level) karne par har ek ka hissa. Ancient India mein ise **samamiti** kehte the.",
+        "**0 ko gino**, lekin 'nahi khela' (—) ko **mat** gino.",
+        "Group sizes alag hon to total nahi, **mean** compare karo.",
+      ],
+      cheat: r`**Sum = Mean × Count** — missing number wale sawaal isi se hote hain!`,
+      trap: r`Textbook series: Shubman 23, 7, 10, 52, 18 = 110 runs. $110\div5 = \mathbf{22}$. Agar kahin 21 likha dikhe to khud calculate karke check karo.`,
+      diagram: { type: "bars", labels: ["A", "B", "C", "D", "E"], series: [{ name: "Guavas", values: [3, 8, 10, 5, 4] }, { name: "Fair share", values: [6, 6, 6, 6, 6] }] },
+      examples: [
+        { q: "Hibiscus flowers: 2, 7, 9, 4, 3. Average?", steps: [r`Sum $= 25$, count $= 5$`, r`Mean $= 25\div5 = 5$ flowers per day`] },
+        { q: "Scores: 57, 13, 0, 84, —, 51, 27. Average?", steps: ["'—' matlab khela hi nahi → 6 matches.", r`$(57+13+0+84+51+27)\div6 = 232\div6 \approx 38.67$`] },
+      ],
+      check: { q: "4, 6, 0, 10 ka mean?", options: ["5", "6.67", "4", "20"], answer: 0, why: "Sum 20 ÷ 4 (0 bhi ginte hain) = 5." },
+    },
+    {
+      id: "c5-median",
+      emoji: "🎯",
+      title: "Median = beech wala",
+      ice: "Assembly line mein sab height ke order mein khade ho 🧍‍♀️🧍🧍‍♂️ — jo bilkul **beech** mein hai, uski height = median.",
+      idea: [
+        "**Pehle sort karo** (chhote se bada). Ye step kabhi mat bhoolo!",
+        r`Count **odd** → beech wala number. Position $= \frac{n+1}{2}$.`,
+        "Count **even** → beech ke do numbers ka average.",
+        "Median ke dono taraf barabar values hoti hain.",
+      ],
+      cheat: "**SMM: Sort → Middle → (do middle ho to) Mean of them.**",
+      trap: "Bina sort kiye beech wala number uthana = sabse common galti ❌",
+      diagram: { type: "dots", data: [118, 165, 170, 173, 175], label: "Poovizhi family heights (cm)" },
+      examples: [
+        { q: "Heights: 170, 173, 165, 118, 175", steps: ["Sorted: 118, 165, **170**, 173, 175", "Median = **170 cm**"] },
+        { q: "Heights: 169, 173, 155, 165, 160, 164", steps: ["Sorted: 155, 160, **164, 165**, 169, 173", r`Median $= (164+165)\div2 = 164.5$ cm`] },
+      ],
+      check: { q: "9, 2, 7, 4, 6 ka median?", options: ["7", "6", "4", "5.6"], answer: 1, why: "Sorted: 2,4,6,7,9 → beech wala 6." },
+    },
+    {
+      id: "c5-outlier",
+      emoji: "🛸",
+      title: "Outliers: jab mean dhokha deta hai",
+      ice: "Class ke 4 bachche 170 cm ke aas-paas, aur ek chhota bhai 118 cm 👶. Average gir gaya! Ye 'alag sa' value = **outlier**.",
+      idea: [
+        "Outlier = baaki values se bahut door wali value.",
+        "Outlier **mean** ko apni taraf kheench leta hai; **median** par kam asar.",
+        "Outlier chhota → mean < median. Outlier bada → mean > median.",
+        "Data balanced ho → mean ≈ median.",
+      ],
+      cheat: "**Mean follows the outlier** 🧲 — jis taraf outlier, us taraf mean.",
+      trap: "Outlier ko apni marzi se hatana nahi — question bole tabhi.",
+      diagram: { type: "dots", data: [118, 165, 170, 173, 175], label: "118 is the outlier" },
+      examples: [
+        { q: "118 hata kar Poovizhi family ka mean, median?", steps: [r`Mean $= 683\div4 = 170.75$ (pehle 160.2)`, r`Median $= (170+173)\div2 = 171.5$`, "Mean bahut badla, median thoda sa."] },
+      ],
+      check: { q: "Data: 5, 6, 6, 7, 40. Kya sach hai?", options: ["mean < median", "mean > median", "mean = median", "median = 40"], answer: 1, why: "40 bada outlier → mean 12.8, median 6." },
+    },
+    {
+      id: "c5-dotplot",
+      emoji: "⚫",
+      title: "Dot Plot, Range & Variability",
+      ice: "Har student apni chappal ek number line par rakhe — jahan bheed wahan zyada dots! 🩴",
+      idea: [
+        "Dot plot: number line par har value ke liye ek dot; repeat ho to upar stack.",
+        "**Minimum, maximum, range** (= max − min) turant dikhte hain.",
+        "Variability = data kitna faila hua hai.",
+        "Kami: original order (jaise month-wise) kho jaata hai.",
+      ],
+      cheat: r`$\text{Range} = \text{Max} - \text{Min}$. Mean/median hamesha **min aur max ke beech** hote hain.`,
+      trap: "Number line par spacing equal rakhna — warna graph galat.",
+      diagram: { type: "dots", data: yahapur, label: "Yahapur onion prices (₹)" },
+      examples: [
+        { q: "Onion prices ka range: Yahapur vs Wahapur", steps: [r`Yahapur $= 59-24 = 35$`, r`Wahapur $= 60-17 = 43$`, "Wahapur ke prices zyada faile hue hain."], diagram: { type: "dots", data: wahapur, label: "Wahapur onion prices (₹)" } },
+      ],
+      check: { q: "Data 12, 30, 7, 21 ka range?", options: ["23", "30", "18", "9"], answer: 0, why: "30 − 7 = 23." },
+    },
+    {
+      id: "c5-bar",
+      emoji: "📶",
+      title: "Double / Clustered Bar Graph",
+      ice: "Do dost ke marks month-wise side-by-side lagao — ek nazar mein pata, kaun kab aage! 👯",
+      idea: [
+        "Do (ya zyada) data sets ke bars **saath-saath**, alag colour.",
+        "**Scale** likhna zaroori (e.g. 1 unit = ₹10).",
+        "Title, dono axis ke naam aur key/legend do.",
+        "Scale zero se start na ho to differences bade lag sakte hain — dhyan se padho.",
+      ],
+      cheat: "**T-S-A-K** checklist: **T**itle · **S**cale · **A**xes · **K**ey. Char marks safe! ✅",
+      trap: "Bars ki width equal aur groups ke beech equal gap rakhein.",
+      diagram: { type: "bars", labels: months, series: [{ name: "Yahapur", values: yahapur }, { name: "Wahapur", values: wahapur }] },
+      examples: [
+        { q: "October mein onion kahan mehenga?", steps: ["Yahapur ₹56, Wahapur ₹60.", "**Wahapur**, ₹4 zyada."] },
+      ],
+      check: { q: "Double bar graph kab use karte hain?", options: ["Sirf ek data set", "Do data sets compare karne", "Angles naapne", "Median nikalne"], answer: 1, why: "Side-by-side comparison ke liye." },
+    },
+  ],
+  qa: [
+    { id: "5q1", group: "p.99 · Statistical questions", q: "Kaunse statistical? (a) tennis ball price (b) gali ke kutton ki age (c) kitne fraction students ko pahaad chadhna pasand (d) Do you like reading? (e) deewar mein kitni eentein (f) kal best bowler kaun (g) Barmer mein pichle saal rainfall pattern", a: ["**Statistical:** (a), (b), (c), (g) — data vary karta hai.", "**Nahi:** (d) — ek jawab.", "(e), (f) debatable: ek wall / ek match ka single jawab, isliye usually **not statistical** — reason likhna zaroori."] },
+    { id: "5q2", group: "p.101", q: "Bat-ball bounces: 6,2,9,5,4,6,3,5. Average?", a: ["Sum = 40, count = 8", "Mean = **5 bounces**"] },
+    { id: "5q3", group: "p.101", q: "100 m race: Nikhil 17,18,17,16,19,17,18 · Sunil 20,18,18,17,16,16,17. Average mein kaun tez?", a: ["Nikhil: 122 ÷ 7 ≈ 17.43 s", "Sunil: 122 ÷ 7 ≈ 17.43 s", "**Dono barabar!** (trick question 😉)"] },
+    { id: "5q4", group: "p.101", q: "Enrolment: 1555, 1670, 1750, 2013, 2040, 2126. Mean?", a: ["Sum = 11154", "Mean = 11154 ÷ 6 = **1859**"] },
+    { id: "5q5", group: "p.112", q: "Onion prices ka median — Yahapur aur Wahapur.", a: ["Yahapur sorted: 24,25,26,28,30,35,39,43,44,49,56,59 → (35+39)/2 = **₹37**", "Wahapur sorted: 17,19,23,30,35,38,39,42,42,52,53,60 → (38+39)/2 = **₹38.50**"], diagram: { type: "bars", labels: months, series: [{ name: "Yahapur", values: yahapur }, { name: "Wahapur", values: wahapur }] } },
+    { id: "5q6", group: "p.112", q: "Pets: 0,1,0,4,8,0,0,2,1,1,5,3,4,0,0,—,10,25,2,—,2,4. Mean, median?", a: ["'—' = absent, mat gino → 20 values, sum 72.", "Mean = **3.6**, Median = **2**", "25 jaisa outlier mean ko upar kheenchta hai."], diagram: { type: "dots", data: [0,1,0,4,8,0,0,2,1,1,5,3,4,0,0,10,25,2,2,4] } },
+    { id: "5q7", group: "p.112", q: "29 palm trees ki heights (50,45,43,52,61,63,46,55,60,55,59,56,56,49,54,65,66,51,44,58,60,54,52,57,61,62,60,60,67). Mean, median, average se chhote kitne?", a: ["Sum = 1621, n = 29 → Mean ≈ **55.9 ft**", "Median (15th) = **56 ft**", "Average se chhote: **13 trees**"], diagram: { type: "dots", data: [50,45,43,52,61,63,46,55,60,55,59,56,56,49,54,65,66,51,44,58,60,54,52,57,61,62,60,60,67] } },
+    { id: "5q8", group: "p.112", q: "Water use: 5.6, 8, 3.09, 12.9, 6.5, 12.1, 11.3, 20.5, 7.4 L. (a) Kya mean/median 25–30 ho sakta hai? (b) Min se kam ya max se zyada?", a: ["(a) Nahi — saari values 20.5 ya kam hain. (Mean = 9.71, median = 8)", "(b) Kabhi nahi — mean aur median hamesha min aur max ke beech."] },
+    { id: "5q9", group: "p.113", q: "Newborn weights — Boys: 3.5,4.1,2.6,3.2,3.4,3.8 · Girls: 4.0,3.1,3.4,3.7,2.5,3.4. Compare.", a: ["Boys: mean ≈ 3.43, median 3.45", "Girls: mean 3.35, median 3.4", "Boys thode bhaari; dono data kaafi similar."] },
+    { id: "5q10", group: "p.113", q: "Sumo: 295.2, 250.7, 234.1, 221.0, 200.9 kg · Ballet: 40.3, 37.6, 38.8, 45.5, 44.1, 48.2 kg. Sumo kitne guna bhaari?", a: ["Sumo mean ≈ 240.4 kg", "Ballet mean ≈ 42.4 kg", "Lagbhag **5.7 times** (≈ 6 guna)"] },
+    { id: "5q11", group: "p.129–130", q: "Points — A: 14,16,10,10 · B: 0,8,6,4 · C: 8,11,DNP,13. (a) A ka mean? (b) C ko 3 se ya 4 se divide? B? (c) Best?", a: ["(a) 50 ÷ 4 = **12.5**", "(b) C: **3** (ek game khela hi nahi). B: **4** (0 score bhi game hai) → 4.5", "(c) A = 12.5, C ≈ 10.67, B = 4.5 → **A** best."] },
+    { id: "5q12", group: "p.130", q: "Quiz: G1: 85,76,90,85,39,48,56,95,81,75 · G2: 68,59,73,86,47,79,90,93,86. Mean & median se compare.", a: ["G1: mean 73, median 78.5", "G2: mean ≈ 75.67, median 79", "**Group 2** thoda better."] },
+    { id: "5q13", group: "p.130", q: "17 students heights: 106,110,123,125,117,120,112,115,110,120,115,102,115,115,109,115,101. Do barabar groups kaise? Age guess?", a: ["Sort: 101,102,106,109,110,110,112,115,115,115,115,115,117,120,120,123,125", "Median = 115. 17 odd hai, aur kai bachche 115 ke hain: 8–8 banao (beech wala alag / referee), 115 walon ko mm tak naap kar tie todo.", "Table ke hisaab se lagbhag **6–7 saal**."], diagram: { type: "dots", data: [106,110,123,125,117,120,112,115,110,120,115,102,115,115,109,115,101] } },
+    { id: "5q14", group: "p.130", q: "Do sections, har ek mein 15 boys 15 girls. Ek section ka mean height 154.2 cm. Doosre ka?", a: ["**(d) Determine nahi ho sakta** — doosre section ka data hai hi nahi."] },
+    { id: "5q15", group: "p.127", q: "Heights table: kya 1989→2019 har age par average badha? 13 saal girls (1989) > 14 saal girls (2009)? 15 saal boys (2019) > 16 saal boys (1989)?", a: ["Pehla: **True**", "Doosra: 143.2 vs 148 → **False**", "Teesra: 159 > 158.9 → **True**"] },
+    { id: "5q16", group: "p.124 · Double bar graph", q: "EV registrations: Gujarat 69000, 89000, 78000 · Delhi 62000, 74000, 81000 (2022–24). Graph banao & pattern batao.", a: ["Scale: 1 unit = 10,000.", "Gujarat: 2023 mein peak, 2024 mein ghata.", "Delhi: har saal badha."], diagram: { type: "bars", labels: ["2022", "2023", "2024"], series: [{ name: "Gujarat", values: [69000, 89000, 78000] }, { name: "Delhi", values: [62000, 74000, 81000] }] } },
+    { id: "5q17", group: "p.123 · Double bar graph", q: "Superpower choice (w=water, a=air, s=space, n=none) Grade 5 vs Grade 9 — graph banao.", a: ["Grade 5: water 6, air 13, space 2, none 4", "Grade 9: water 6, air 8, space 9, none 2", "Grade 5 ko air, Grade 9 ko space zyada pasand."], diagram: { type: "bars", labels: ["Water", "Air", "Space", "None"], series: [{ name: "Grade 5", values: [6, 13, 2, 4] }, { name: "Grade 9", values: [6, 8, 9, 2] }] } },
+    { id: "5q18", group: "p.124 · Temperature", q: "Jodhpur: Day1 20,18,16,20,26,34,30,24 · Day2 37,34,30,33,37,43,42,39 (°C). Kaunse months ho sakte hain?", a: ["Scale 1 unit = 4°C.", "Day 2 (30–43°C): garmi — May/June.", "Day 1 (16–34°C): halka mausam — jaise March ya October."], diagram: { type: "bars", labels: ["12a", "3a", "6a", "9a", "12p", "3p", "6p", "9p"], series: [{ name: "Day 1", values: [20,18,16,20,26,34,30,24] }, { name: "Day 2", values: [37,34,30,33,37,43,42,39] }] } },
+    { id: "5q19", group: "p.132 · Sudoku", q: "Week 1: 410,400,370,340,360,400,320,330,310 · Week 2: 320,290,380,280,270,230,220,240 (seconds). Describe.", a: ["Total mean ≈ 321.8 s, median 320 s", "Week 1 mean = 360 s; Week 2 mean = 278.75 s", "Week 2 mein Aditi **kaafi tez** ho gayi 🎉"] },
+  ],
+};
